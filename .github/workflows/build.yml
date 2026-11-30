@@ -9,6 +9,8 @@ jobs:
         run: unzip -o VSpace.zip
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
+      - name: Accept Android SDK licenses
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
       - name: Fetch engine
         run: git clone --depth 1 https://github.com/ALEX5402/NewBlackbox.git vspace/NewBlackbox
       - name: Patch root build settings
@@ -37,10 +39,6 @@ jobs:
               }
           }
           GRADLE_EOF
-      - name: Show engine build files
-        run: |
-          echo "=== Bcore/build.gradle ==="; cat vspace/NewBlackbox/Bcore/build.gradle
-          echo "=== NewBlackbox/build.gradle ==="; cat vspace/NewBlackbox/build.gradle
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
       - name: Build
