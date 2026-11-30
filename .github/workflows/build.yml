@@ -11,6 +11,25 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - name: Fetch engine
         run: git clone --depth 1 https://github.com/ALEX5402/NewBlackbox.git vspace/NewBlackbox
+      - name: Patch root build settings
+        run: |
+          cat >> vspace/build.gradle <<'EOF'
+          ext {
+              compileSdkVersion = 34
+              compileSdk = 34
+              minSdkVersion = 26
+              minSdk = 26
+              targetSdkVersion = 28
+              targetSdk = 28
+              buildToolsVersion = "34.0.0"
+              versionCode = 1
+              versionName = "1.0"
+          }
+          EOF
+      - name: Show engine build files
+        run: |
+          echo "=== Bcore/build.gradle ==="; cat vspace/NewBlackbox/Bcore/build.gradle
+          echo "=== NewBlackbox/build.gradle ==="; cat vspace/NewBlackbox/build.gradle
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
       - name: Build
