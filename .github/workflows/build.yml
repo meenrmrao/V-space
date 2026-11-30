@@ -26,6 +26,17 @@ jobs:
               versionName = "1.0"
           }
           EOF
+      - name: Include all engine modules
+        run: |
+          cat >> vspace/settings.gradle <<'GRADLE_EOF'
+          new File(rootDir, 'NewBlackbox').eachDir { d ->
+              def hasBuild = new File(d, 'build.gradle').exists() || new File(d, 'build.gradle.kts').exists()
+              if (hasBuild && d.name != 'app' && d.name != 'Bcore') {
+                  include ":${d.name}"
+                  project(":${d.name}").projectDir = d
+              }
+          }
+          GRADLE_EOF
       - name: Show engine build files
         run: |
           echo "=== Bcore/build.gradle ==="; cat vspace/NewBlackbox/Bcore/build.gradle
